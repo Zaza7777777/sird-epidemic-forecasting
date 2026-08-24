@@ -26,7 +26,7 @@ namespace TSTemplate
 
         public override Tensor forward(Tensor input)
         {
-            //functional has all the activation functions in them
+
             var y = nn.functional.tanh(lin1.forward(input));
             var o = lin2.forward(y);
             return o;
@@ -48,7 +48,7 @@ namespace TSTemplate
         public override Tensor forward(Tensor input)
         {
             var (y, h) = rnn1.forward(input, null);
-            var o = lin2.forward(y);   // no extra activation - RNN already applies tanh internally
+            var o = lin2.forward(y);  
             return o;
         }
     }
@@ -70,7 +70,7 @@ namespace TSTemplate
         public override Tensor forward(Tensor input)
         {
             var (y, _, _) = lstm1.forward(input, null);
-            var o = lin2.forward(y);   // no extra activation - LSTM already applies tanh internally
+            var o = lin2.forward(y);   
             return o;
         }
     }
@@ -91,7 +91,7 @@ namespace TSTemplate
         public override Tensor forward(Tensor input)
         {
             var (y, h) = gru1.forward(input, null);
-            var o = lin2.forward(y);   // no extra activation - GRU already applies tanh internally
+            var o = lin2.forward(y);  
             return o;
         }
     }
@@ -120,7 +120,7 @@ namespace TSTemplate
             var (y1, _) = rnn1.forward(input, null);
             var (y2, _, _) = lstm1.forward(input, null);
             var (y3, _) = gru1.forward(input, null);
-            var sum = y1 + y2 + y3;   // combine the three layers' outputs
+            var sum = y1 + y2 + y3; 
             var o = lin2.forward(sum);
             return o;
         }

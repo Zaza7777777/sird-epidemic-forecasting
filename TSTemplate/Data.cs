@@ -27,6 +27,8 @@ namespace TSTemplate
             {
                 var lines = File.ReadAllLines($"{folder}\\SIRD{i}.csv").Skip(1).ToArray();
                 var weeks = lines.Select(l => l.Split(',').Select(double.Parse).ToArray()).ToArray();
+                //mem part:
+                allSeries.Add(weeks);
 
                 for (int t = 0; t < weeks.Length - 1; t++)
                 {
@@ -63,7 +65,7 @@ namespace TSTemplate
         //mem part:
         private (Tensor, Tensor) BuildSeq(List<double[][]> series)
         {
-            int P = series[0].Length - 1; // 49
+            int P = series[0].Length - 1; 
             var xs = new List<double[]>();
             var ys = new List<double[]>();
             foreach (var s in series)
